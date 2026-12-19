@@ -1,0 +1,107 @@
+// QUESTION 4
+import java.util.Scanner;
+
+class Youth {
+    // instance attributes
+    private String id;
+    private String name;
+    private int age;
+    private double grantBalance;
+
+    public Youth(String id, String name, int age, double grantBalance) {
+        this.id = id;
+        this.name = name;
+        this.age = age;
+        this.grantBalance = grantBalance;
+    }
+
+    // (a) Conditional branching: evaluate input parameters -> outcome
+    public String evaluateEligibility(int attendancePercent) {
+        if (age < 18 || age > 35) {
+            return "NOT ELIGIBLE (age out of range)";
+        } else if (attendancePercent >= 90) {
+            return "ELIGIBLE: Full grant UGX 500,000";
+        } else if (attendancePercent >= 75) {
+            return "ELIGIBLE: Partial grant UGX 250,000";
+        } else {
+            return "NOT ELIGIBLE (attendance too low)";
+        }
+    }
+
+    public String getId() { return id; }
+    public String getName() { return name; }
+
+    public void display() {
+        System.out.printf("ID: %-6s | Name: %-15s | Age: %2d | Balance: UGX %,.2f%n",
+                id, name, age, grantBalance);
+    }
+}
+
+public class YouthRegistryApp {
+    // (c) lookup
+    static void findById(Youth[] arr, String target) {
+        boolean found = false;
+        for (int i = 0; i < arr.length; i++) {
+            if (arr[i].getId().equalsIgnoreCase(target)) {
+                System.out.println("Record found:");
+                arr[i].display();
+                found = true;
+                break;
+            }
+        }
+        if (!found) {
+            System.out.println("Youth with ID '" + target + "' not found.");
+        }
+    }
+
+    public static void main(String[] args) {
+        // (b) multiple objects in an array
+        Youth[] registry = {
+            new Youth("Y001", "Achieng Grace", 22, 0),
+            new Youth("Y002", "Okello Samuel", 30, 150000),
+            new Youth("Y003", "Nansubuga Ruth", 17, 0),
+            new Youth("Y004", "Mugisha Brian", 25, 75000)
+        };
+
+        System.out.println("=== ALL REGISTERED YOUTHS ===");
+        for (Youth y : registry) {          // iteration
+            y.display();
+        }
+
+        System.out.println("\n=== ELIGIBILITY CHECK ===");
+        int[] attendance = {95, 80, 90, 60};
+        for (int i = 0; i < registry.length; i++) {
+            System.out.println(registry[i].getName() + " -> "
+                    + registry[i].evaluateEligibility(attendance[i]));
+        }
+
+        // (d) condition-driven loop with exit condition
+        Scanner sc = new Scanner(System.in);
+        int choice;
+        do {
+            System.out.println("\n--- MENU ---");
+            System.out.println("1. List all youths");
+            System.out.println("2. Search by ID");
+            System.out.println("0. Exit");
+            System.out.print("Choice: ");
+            choice = sc.nextInt();
+            sc.nextLine();   // consume newline
+
+            switch (choice) {
+                case 1:
+                    for (Youth y : registry) y.display();
+                    break;
+                case 2:
+                    System.out.print("Enter ID: ");
+                    findById(registry, sc.nextLine());
+                    break;
+                case 0:
+                    System.out.println("Goodbye. Program terminated.");
+                    break;
+                default:
+                    System.out.println("Invalid choice, try again.");
+            }
+        } while (choice != 0);   // termination: user enters 0
+        sc.close();
+    }
+}
