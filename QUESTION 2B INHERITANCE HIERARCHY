@@ -1,0 +1,45 @@
+public class chat {
+    public static void main(String[] args) {
+        SoftwareDevYouth youth = new SoftwareDevYouth(
+                "Y001",
+                "MISANYA GLADYS",
+                "Central",
+                "https://github.com/misanyagladys",
+                3
+        );
+
+        youth.displayDetails();
+    }
+
+    private static class YouthBeneficiary {
+        protected final String beneficiaryId;
+        protected final String fullName;
+        protected final String district;
+
+        private YouthBeneficiary(String beneficiaryId, String fullName, String district) {
+            this.beneficiaryId = beneficiaryId;
+            this.fullName = fullName;
+            this.district = district;
+        }
+    }
+
+    private static class SoftwareDevYouth extends YouthBeneficiary {
+        private final String githubRepo;
+        private final int deployedApps;
+
+        private SoftwareDevYouth(String beneficiaryId, String fullName, String district,
+                                 String githubRepo, int deployedApps) {
+            super(beneficiaryId, fullName, district);
+            this.githubRepo = githubRepo;
+            this.deployedApps = deployedApps;
+        }
+
+        private void displayDetails() {
+            System.out.println("Beneficiary ID: " + beneficiaryId);
+            System.out.println("Full name: " + fullName);
+            System.out.println("District: " + district);
+            System.out.println("GitHub repository: " + githubRepo);
+            System.out.println("Deployed apps: " + deployedApps);
+        }
+    }
+}
